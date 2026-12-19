@@ -1,0 +1,36 @@
+# Swift, Xcode and local packages
+.build/
+.swiftpm/
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+DerivedData/
+build/
+dist/
+*.app/
+*.dSYM/
+*.dmg
+*.pkg
+*.zip
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local settings, signing credentials, sessions and partial downloads
+.env
+.env.*
+*.p12
+*.p8
+*.pem
+*.key
+*.mobileprovision
+*.provisionprofile
+*.keychain*
+*.cer
+cookies*.txt
+*.cookies
+*.part
+*.aria2
+.cunpian-tasks/
+PendingDownloads*.json

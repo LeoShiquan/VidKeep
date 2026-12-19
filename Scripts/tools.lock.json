@@ -1,0 +1,50 @@
+{
+  "Deno-LICENSE.md": {
+    "sha256": "f62497fffecc0852960c8d3e6934b9db86d16396e9b604072e923892cae3a588",
+    "url": "https://raw.githubusercontent.com/denoland/deno/v2.9.8/LICENSE.md"
+  },
+  "dav1d-1.5.5.tar.bz2": {
+    "sha256": "afc5378daba30eafd11d7b4f0ec863270d7b175f38393a2e1e0ff76f3a45c8b9",
+    "url": "https://code.videolan.org/videolan/dav1d/-/archive/1.5.5/dav1d-1.5.5.tar.bz2"
+  },
+  "deno-aarch64-apple-darwin.zip": {
+    "sha256": "9f0bf660393da2eaff044cdc7444cb08c73f235849b61d224d825a194ce7c98e",
+    "url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-aarch64-apple-darwin.zip"
+  },
+  "ffmpeg-9.1.tar.xz": {
+    "sha256": "1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433",
+    "url": "https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz"
+  },
+  "lame-4.1.tar.gz": {
+    "sha256": "9e429838b6f7d222c1c8b13aba22adf51a3dbb5e85ef835a1a9dc3d17967bb11",
+    "url": "https://downloads.sourceforge.net/project/lame/lame/4.1/lame-4.1.tar.gz"
+  },
+  "meson-1.7.2-py3-none-any.whl": {
+    "sha256": "82c6818dc81743c96de3a458f06175776ebfde4081195ea31ea6971838f25e38",
+    "url": "https://files.pythonhosted.org/packages/e5/2b/46bda4ef5a7ae4135dbfe27fc0368c44e5a349a897a54fdf2cedb8dcb66e/meson-1.7.2-py3-none-any.whl"
+  },
+  "mutagen-1.48.1.tar.gz": {
+    "sha256": "8f95637ab9f6f305cec6bd1294e197debe207998e3e068596563c74f86b0a173",
+    "url": "https://files.pythonhosted.org/packages/df/70/1675da133ea92227da41bf5b24e1c66be597ff736a1533ade41da986852f/mutagen-1.48.1.tar.gz"
+  },
+  "pkgconf-3.0.11.tar.xz": {
+    "sha256": "d0cd841bc8e55b9da888106c00dc256d05b7d1d8e5a46f4be4eb4c5125bd2dc4",
+    "url": "https://distfiles.ariadne.space/pkgconf/pkgconf-3.0.11.tar.xz"
+  },
+  "v1.13.2.tar.gz": {
+    "sha256": "974d6b2f4eeefa25625d34da3cb36bdcebe7fbce40f4c16ac0835fd1c0cbae17",
+    "url": "https://github.com/ninja-build/ninja/archive/refs/tags/v1.13.2.tar.gz"
+  },
+  "x264-b35605ace3ddf7c1a5d67a2eb553f034aef41d55.tar.bz2": {
+    "sha256": "6eeb82934e69fd51e043bd8c5b0d152839638d1ce7aa4eea65a3fedcf83ff224",
+    "url": "https://code.videolan.org/videolan/x264/-/archive/b35605ace3ddf7c1a5d67a2eb553f034aef41d55/x264-b35605ace3ddf7c1a5d67a2eb553f034aef41d55.tar.bz2"
+  },
+  "yt-dlp.tar.gz": {
+    "sha256": "8376e3b29d340851a8e17fe1d061dc78c9e9ff137f0e3bc21581105039acec25",
+    "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp.tar.gz"
+  },
+  "yt-dlp_macos.zip": {
+    "sha256": "29148ce37b511c90c7df1972b0c42746b20eef22dfc307224a1364ca3b5e1991",
+    "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp_macos.zip"
+  }
+}

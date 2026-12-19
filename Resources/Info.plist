@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>zh_CN</string>
+	<key>CFBundleDisplayName</key>
+	<string>VidKeep</string>
+	<key>CFBundleExecutable</key>
+	<string>VidKeep</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>local.cunpian.Downloader</string>
+	<key>CFBundleName</key>
+	<string>VidKeep</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.9.2</string>
+	<key>CFBundleVersion</key>
+	<string>19</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.video</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>13.0</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>选用桌面作为保存位置时，VidKeep 会把视频文件写入桌面。</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>选用文稿中的文件夹时，VidKeep 会在其中保存视频。</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>VidKeep 将下载完成的视频保存到你选择的文件夹。</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+</dict>
+</plist>

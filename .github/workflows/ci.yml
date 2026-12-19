@@ -1,0 +1,30 @@
+name: macOS
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install media tools
+        run: brew install yt-dlp ffmpeg
+      - name: Show tool versions
+        run: |
+          swift --version
+          yt-dlp --version
+          ffmpeg -version
+      - name: Build, test and verify the app bundle
+        run: make check
+      - name: Verify the standalone package on manual runs
+        if: github.event_name == 'workflow_dispatch'
+        run: make package
