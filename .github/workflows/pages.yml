@@ -1,0 +1,68 @@
+name: Publish user guides
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**/*.html'
+      - 'docs/*.css'
+      - 'docs/*.js'
+      - 'docs/*.png'
+      - 'docs/*.svg'
+      - 'docs/sitemap.xml'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.repository == 'LeoShiquan/VidKeep' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Stage the public site with a per-deployment IndexNow verification file
+        run: |
+          mkdir -p site/en
+          cp docs/{index.html,site.css,timeline.js,hills.svg,queue.png,options.png,AppIcon.png,sitemap.xml} site/
+          cp docs/en/index.html site/en/
+          key=$(cat /proc/sys/kernel/random/uuid)
+          echo "::add-mask::$key"
+          printf '%s' "$key" > "site/$key.txt"
+          echo "INDEXNOW_KEY=$key" >> "$GITHUB_ENV"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deployment
+      - name: Notify IndexNow about the two published guide URLs
+        # A temporary outage at the search service should not fail a live site.
+        continue-on-error: true
+        shell: bash
+        env:
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          base="${SITE_URL%/}/"
+          test "${base,,}" = 'https://leoshiquan.github.io/vidkeep/'
+          base='https://leoshiquan.github.io/VidKeep/'
+          proof="$base$INDEXNOW_KEY.txt"
+          curl -fsS --retry 3 --retry-all-errors --max-time 15 "$proof" | cmp - "site/$INDEXNOW_KEY.txt"
+          jq -n --arg key "$INDEXNOW_KEY" --arg proof "$proof" --arg base "$base" \
+            '{host:"leoshiquan.github.io", key:$key, keyLocation:$proof, urlList:[$base, ($base + "en/")]}' \
+            | curl -fsS --max-time 30 -H 'Content-Type: application/json; charset=utf-8' \
+              --data-binary @- -w 'IndexNow HTTP %{http_code}\n' https://api.indexnow.org/indexnow
