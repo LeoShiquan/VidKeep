@@ -10,7 +10,6 @@ on:
       - 'docs/*.png'
       - 'docs/*.svg'
       - 'docs/sitemap.xml'
-      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 concurrency:
@@ -45,10 +44,10 @@ jobs:
           echo "::add-mask::$key"
           printf '%s' "$key" > "site/$key.txt"
           echo "INDEXNOW_KEY=$key" >> "$GITHUB_ENV"
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
         id: deployment
       - name: Notify IndexNow about the two published guide URLs
         # A temporary outage at the search service should not fail a live site.
