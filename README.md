@@ -1,12 +1,11 @@
 <p align="center">
   <img src="docs/AppIcon.png" width="104" alt="VidKeep 图标">
 </p>
-<h1 align="center">VidKeep</h1>
-<p align="center"><strong>在 Mac 上保存视频、音频和带字幕的片段</strong></p>
-<p align="center">macOS 13+ · Swift / AppKit · <a href="LICENSE">MIT</a> · <a href="README.en.md">English</a></p>
+<h1 align="center">VidKeep · 原生 macOS 视频下载器</h1>
+<p align="center">macOS 13+ · Swift / AppKit · <a href="LICENSE">MIT</a> · <a href="https://leoshiquan.github.io/VidKeep/">官方使用指南</a> · <a href="README.en.md">English</a></p>
 <p align="center"><strong><a href="https://github.com/LeoShiquan/VidKeep/releases/download/v1.9.2/VidKeep-1.9.2-19-macOS-arm64-Full.zip">下载 VidKeep 1.9.2 完整版（Apple 芯片）</a></strong> · <a href="https://github.com/LeoShiquan/VidKeep/releases/tag/v1.9.2">发布说明与校验值</a></p>
 
-把分享文案粘贴到 VidKeep，自动提取链接、去重并排队下载。只需要一小段？填好起止时间，VidKeep 会把匹配的字幕裁到同一段，并把时间轴对齐到片段开头。
+VidKeep 是一款免费开源的 Mac 应用，为 yt-dlp 提供简体中文图形界面。粘贴分享文案即可提取链接、去重并批量下载。也可以单独提取音频，或按起止时间截取视频，让匹配的 SRT 字幕随片段重新计时。
 
 <p align="center">
   <img src="docs/queue.png" width="888" alt="VidKeep 下载队列，分别显示正在下载的片段、已暂停的音频和已保存字幕的视频">
@@ -23,18 +22,7 @@
 
 `ThirdPartySources.zip` 提供[第三方组件源码与构建说明](THIRD_PARTY.md)，运行应用无需下载它。
 
-## 从源码构建
-
-开发需要 Swift 6、macOS Command Line Tools 和 Python 3.9+。在 Apple 芯片 Mac 上，首次构建完整版会联网下载并校验固定版本的组件，在本机编译 FFmpeg。
-
-```sh
-make standalone
-open build/VidKeep.app
-```
-
-开发时也可以使用已安装的 yt-dlp、FFmpeg 和 ffprobe，运行 `./build.command` 生成不带工具的轻量开发版。详见[构建说明](docs/DEVELOPMENT.md)。
-
-## 用起来
+## 如何使用 VidKeep
 
 | 想做什么 | 操作 |
 | --- | --- |
@@ -45,20 +33,45 @@ open build/VidKeep.app
 | 挑选播放列表 | 粘贴单个列表链接，勾选「读取播放列表并选择条目」，从前 500 条中挑选。 |
 | 继续未完成的任务 | 重启后点「继续全部」，需要重新登录或重试的项目单独处理。默认并发 3 个，可设置为 1–5 个。 |
 
+## 常见问题
+
+### 怎样截取 45 秒视频并让字幕同步？
+
+在「添加链接」里选好字幕语言，勾选「只保存指定片段」和「精准截取」，输入 `01:30` 到 `02:15`。VidKeep 会把这 45 秒内的字幕另存为 SRT。原片中 `01:33` 出现的那句话，在片段里会从 `00:03` 开始。
+
 <details>
-<summary>查看示例 · 截取 01:30 到 02:15 并保存中文字幕</summary>
+<summary>查看截取设置示例</summary>
 
 <p align="center"><img src="docs/options.png" width="560" alt="添加下载面板，已选择简体中文字幕和精准截取"></p>
 
-示例链接只用于展示界面。网站需要提供对应字幕，VidKeep 不会自行转写。
+示例链接只用于展示界面。
 
 </details>
+
+### 为什么选「仅字幕」后不能指定片段？
+
+「仅字幕」会保存整条视频的字幕。需要片段字幕时，请选择保存视频或音频，再指定时间范围和字幕语言。
+
+### 视频下载成功了，为什么没有 SRT 文件？
+
+请确认网站提供所选语言的字幕，且片段内有对应台词。如果网站只提供自动字幕，勾选「也保存网站提供的自动字幕」再试。VidKeep 本身不做语音转写。
 
 ## 网站、隐私与限制
 
 常规任务由 [yt-dlp](https://github.com/yt-dlp/yt-dlp) 解析。项目另有腾讯视频标题和时长补全、爱奇艺公开内容检查，以及部分网站的网页保存入口。网站改版、地区、登录状态和来源格式都可能影响结果。项目的离线测试不代表各网站实时可用。
 
 只保存自己拥有或已获许可的内容。请遵守来源网站的使用条款。未完成任务记录包含原始链接，可能带有临时参数。提交问题时请勿上传会话、原始日志或任务文件。详见[隐私说明](docs/PRIVACY.md)。
+
+## 从源码构建
+
+开发需要 Swift 6、macOS Command Line Tools 和 Python 3.9+。在 Apple 芯片 Mac 上，首次构建完整版会联网下载并校验固定版本的组件，在本机编译 FFmpeg。
+
+```sh
+make standalone
+open build/VidKeep.app
+```
+
+开发时也可以使用已安装的 yt-dlp、FFmpeg 和 ffprobe，运行 `./build.command` 生成不带工具的轻量开发版。详见[构建说明](docs/DEVELOPMENT.md)。
 
 ## 开发与贡献
 

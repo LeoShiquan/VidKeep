@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VidKeep · 免费开源的 Mac 视频下载器，截取片段并同步字幕</title>
+  <meta name="description" content="VidKeep 是一款原生 macOS 视频下载器。粘贴分享文案，批量下载视频、提取 MP3 或 M4A，按时间截取片段并同步 SRT 字幕。完整版内置 yt-dlp 和 FFmpeg，适用于 Apple 芯片 Mac。">
+  <link rel="canonical" href="https://leoshiquan.github.io/VidKeep/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://leoshiquan.github.io/VidKeep/">
+  <link rel="alternate" hreflang="en" href="https://leoshiquan.github.io/VidKeep/en/">
+  <link rel="alternate" hreflang="x-default" href="https://leoshiquan.github.io/VidKeep/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VidKeep">
+  <meta property="og:title" content="VidKeep · 免费开源的 Mac 视频下载器，截取片段并同步字幕">
+  <meta property="og:description" content="VidKeep 是一款原生 macOS 视频下载器。粘贴分享文案，批量下载视频、提取 MP3 或 M4A，按时间截取片段并同步 SRT 字幕。完整版内置 yt-dlp 和 FFmpeg，适用于 Apple 芯片 Mac。">
+  <meta property="og:url" content="https://leoshiquan.github.io/VidKeep/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://leoshiquan.github.io/VidKeep/queue.png">
+  <meta property="og:image:alt" content="VidKeep 简体中文下载队列示例，包含带中文字幕的片段、M4A 音频和 MP4 视频">
+  <meta property="og:image:width" content="1776">
+  <meta property="og:image:height" content="1096">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="icon" type="image/png" href="AppIcon.png">
+  <link rel="stylesheet" href="site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": "https://leoshiquan.github.io/VidKeep/#app",
+    "name": "VidKeep",
+    "url": "https://leoshiquan.github.io/VidKeep/",
+    "description": "VidKeep 是一款原生 macOS 视频下载器。粘贴分享文案，批量下载视频、提取 MP3 或 M4A，按时间截取片段并同步 SRT 字幕。完整版内置 yt-dlp 和 FFmpeg，适用于 Apple 芯片 Mac。",
+    "image": "https://leoshiquan.github.io/VidKeep/AppIcon.png",
+    "screenshot": "https://leoshiquan.github.io/VidKeep/queue.png",
+    "operatingSystem": "macOS 13+",
+    "processorRequirements": "Apple silicon (arm64)",
+    "applicationCategory": "MultimediaApplication",
+    "inLanguage": "zh-Hans",
+    "installUrl": "https://github.com/LeoShiquan/VidKeep/releases/latest",
+    "license": "https://github.com/LeoShiquan/VidKeep/blob/main/LICENSE",
+    "sameAs": "https://github.com/LeoShiquan/VidKeep",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": 0,
+      "priceCurrency": "USD",
+      "url": "https://github.com/LeoShiquan/VidKeep/releases/latest"
+    }
+  }
+  </script>
+  <script src="timeline.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><img src="AppIcon.png" width="44" height="44" alt="">VidKeep</a>
+    <nav aria-label="主导航">
+      <a href="#clip">片段与字幕</a>
+      <a href="#faq">常见问题</a>
+      <a class="language" href="en/" lang="en" hreflang="en">English</a>
+      <a class="repo" href="https://github.com/LeoShiquan/VidKeep">GitHub <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="intro">
+        <p class="eyebrow">免费开源的 Mac 视频下载器</p>
+        <h1>截取视频片段，<br><em>字幕自动对齐。</em></h1>
+        <p class="lead">把分享文案粘贴到 VidKeep，批量下载视频、提取音频，或只保存需要的几秒。匹配的字幕会随片段重新计时，另存为 SRT 文件。</p>
+        <div class="links">
+          <a class="primary" href="https://github.com/LeoShiquan/VidKeep/releases/latest"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>下载 Mac 版</a>
+          <a class="text" href="#install">安装说明 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+        </div>
+        <p class="system">Apple 芯片 · macOS 13 及以上 · 简体中文界面</p>
+      </div>
+      <figure>
+        <a href="queue.png"><img src="queue.png" width="1776" height="1096" fetchpriority="high" alt="VidKeep 简体中文下载队列示例，包含带中文字幕的片段、M4A 音频和 MP4 视频"></a>
+      </figure>
+    </section>
+    <section id="clip" class="split">
+      <div>
+        <p class="eyebrow">片段与字幕</p>
+        <h2>怎样截取 45 秒并同步字幕？</h2>
+        <ol>
+          <li>在「添加链接」里粘贴视频链接，选择网站提供的字幕语言。</li>
+          <li>勾选「只保存指定片段」，输入 01:30 到 02:15。需要精准起止时间时，再勾选「精准截取」。</li>
+          <li>在播放器中给片段加载对应的 SRT 字幕。原片 01:33 出现的那句话，现在会在第 3 秒出现。</li>
+        </ol>
+        <a class="text" href="options.png">查看截取设置截图 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      </div>
+      <div class="example">
+        <div class="times">
+          <div>原片字幕<strong id="original">01:33</strong></div>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20m-7-7 7 7-7 7"/></svg>
+          <div>片段字幕<strong id="retimed">00:03</strong></div>
+        </div>
+        <div id="scrubber" hidden>
+          <label for="cue">拖动时间轴，查看同一句字幕的新时间</label>
+          <input id="cue" type="range" min="90" max="135" value="93">
+          <div class="bounds"><span>01:30</span><span>02:15</span></div>
+        </div>
+        <p>默认按关键帧截取。精准截取会重新编码，两种方式都可能先下载完整视频。</p>
+      </div>
+    </section>
+    <section id="faq" class="split">
+      <div>
+        <p class="eyebrow">下载与使用</p>
+        <h2>常见问题</h2>
+        <p>VidKeep 是用 Swift 和 AppKit 开发的原生 macOS 应用，为 yt-dlp 提供简体中文图形界面。</p>
+        <a class="text" href="https://github.com/LeoShiquan/VidKeep/issues">反馈问题 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      </div>
+      <div class="answers">
+        <details id="install" open>
+          <summary>如何安装 Mac 版？需要自己装 yt-dlp 吗？</summary>
+          <p>在 <a href="https://github.com/LeoShiquan/VidKeep/releases/latest">GitHub Releases</a> 的 Assets 中选择以 <b>macOS-arm64-Full.zip</b> 结尾的文件。退出旧版，解压后把 VidKeep 拖入「应用程序」。完整版内置 yt-dlp、Python 运行环境、FFmpeg、ffprobe 和 Deno，无需另装 Homebrew。</p>
+        </details>
+        <details id="first-open" open>
+          <summary>为什么 macOS 可能阻止首次打开？</summary>
+          <p>VidKeep 1.9.2 使用本地临时签名，未经 Apple 公证。请对照发布页的 SHA-256 校验值核实文件，并阅读 <a href="https://support.apple.com/zh-cn/guide/mac-help/mh40616/mac">Apple 对未知开发者应用的说明</a>。如果无法确认来源或校验不符，请勿运行。</p>
+        </details>
+        <details id="batch">
+          <summary>如何一次下载多个视频？</summary>
+          <p>在「添加链接」中粘贴多段分享文案，VidKeep 会提取链接并去重。一次最多识别 500 条不同链接。要从播放列表中选集，请单独粘贴列表链接，勾选「读取播放列表并选择条目」。</p>
+        </details>
+        <details id="audio">
+          <summary>怎样从视频提取 MP3 或 M4A？</summary>
+          <p>在「添加链接」里将「保存内容」切换为「仅音频」，选择 MP3、M4A 或保留原始音轨。如果只需要一段声音，也可以指定起止时间。</p>
+        </details>
+        <details id="captions">
+          <summary>为什么保存了视频，却没看到字幕？</summary>
+          <p>来源需要提供所选语言的字幕，且片段内要有对应台词。若网站只有自动字幕，可勾选「也保存网站提供的自动字幕」。VidKeep 不会自行转写，也不会把字幕烧录到画面里。仅需完整字幕时，在「保存内容」中选「仅字幕」。</p>
+        </details>
+        <details id="sites">
+          <summary>哪些网站可以用？登录数据存在哪里？</summary>
+          <p>VidKeep 使用 <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a> 解析常规链接。网站改版、地区和账号权限都可能影响下载。登录会话快照保存在 Mac 钥匙串中，可在「设置 → 网站登录」中清除。<a href="https://github.com/LeoShiquan/VidKeep/blob/main/docs/PRIVACY.md">查看隐私说明</a>。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span>请仅保存自己拥有或获准下载的内容，并遵守来源网站的条款。</span>
+    <a href="https://github.com/LeoShiquan/VidKeep/blob/main/LICENSE">MIT</a>
+    <a href="https://github.com/LeoShiquan/VidKeep/blob/main/THIRD_PARTY.md">第三方组件</a>
+    <a href="https://github.com/LeoShiquan/VidKeep/releases">版本记录</a>
+  </footer>
+</body>
+</html>
